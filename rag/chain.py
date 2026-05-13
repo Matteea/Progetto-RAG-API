@@ -14,7 +14,8 @@ def build_chain(llm, vector_store):
 
     memory = ConversationBufferMemory(
         memory_key="chat_history",
-        return_messages=True
+        return_messages=True,
+        output_key = "answer"
     )
 
     chain = ConversationalRetrievalChain.from_llm(
